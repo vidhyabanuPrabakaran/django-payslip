@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Payroll List{% endblock %}
+
+{% block content %}
+<h2>Payroll Records</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Month</th>
+            <th>Year</th>
+            <th>Working Days</th>
+            <th>Leave Days</th>
+            <th>Addons</th>
+            <th>Deductions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for payroll in payrolls %}
+        <tr>
+            <td>{{ payroll.employee.name }}</td>
+            <td>{{ payroll.month }}</td>
+            <td>{{ payroll.year }}</td>
+            <td>{{ payroll.working_days }}</td>
+            <td>{{ payroll.leave_days }}</td>
+            <td>{{ payroll.addons }}</td>
+            <td>{{ payroll.other_deductions }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No payroll records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

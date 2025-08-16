@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Run Payroll{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/payroll.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="payroll-container">
+  <h2>Run Payroll</h2>
+  <form method="post" id="payrollForm" action="{% url 'payroll_create' %}">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="employee">Employee</label>
+      <select name="employee" id="employee" required>
+        <option value="">-- Select --</option>
+        {% for e in employees %}
+          <option value="{{ e.id }}">{{ e.name }} ({{ e.designation }})</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>Basic Salary (auto)</label>
+        <input id="basicSalary" type="text" readonly>
+      </div>
+      <div>
+        <label>Working Days</label>
+        <input id="working_days" name="working_days" type="number" value="30" min="1">
+      </div>
+      <div>
+        <label>Month</label>
+        <input name="month" id="month" type="number" min="1" max="12" required>
+      </div>
+      <div>
+        <label>Year</label>
+        <input name="year" id="year" type="number" min="2000" max="2100" required>
+      </div>
+    </div>
+
+    <h3>Inputs</h3>
+    <div class="grid">
+      <div>
+        <label>Leave Days</label>
+        <input id="leave_days" name="leave_days" type="number" min="0" value="0">
+      </div>
+      <div>
+        <label>Add-ons (Bonus/Allowances)</label>
+        <input id="addons" name="addons" type="number" step="0.01" min="0" value="0">
+      </div>
+      <div>
+        <label>Other Deductions</label>
+        <input id="other_deductions" name="other_deductions" type="number" step="0.01" min="0" value="0">
+      </div>
+    </div>
+
+    <h3>Calculated</h3>
+    <div class="grid">
+      <div>
+        <label>Per-day Salary</label>
+        <input id="perDay" type="text" readonly>
+      </div>
+      <div>
+        <label>Leave Deduction</label>
+        <input id="leaveDeduction" type="text" readonly>
+      </div>
+      <div>
+        <label>Gross Pay</label>
+        <input id="grossPay" type="text" readonly>
+      </div>
+      <div>
+        <label>Net Pay</label>
+        <input id="netPay" type="text" readonly>
+      </div>
+    </div>
+    <div class="actions"><button type="submit">Save Payroll</button></div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/payroll.js' %}"></script>
+{% endblock %}

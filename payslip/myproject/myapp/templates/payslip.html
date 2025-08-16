@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payslips{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/payslip.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="payslip-container">
+  <h2>Payslips</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Employee</th><th>Month</th><th>Year</th><th>Net Pay</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ps in payslips %}
+      <tr>
+        <td>{{ ps.payroll.employee.name }}</td>
+        <td>{{ ps.payroll.month }}</td>
+        <td>{{ ps.payroll.year }}</td>
+        <td>₹{{ ps.payroll.net_pay }}</td>
+        <td><a href="{% url 'payslip_detail' ps.payroll.pk %}">View</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No payslips yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

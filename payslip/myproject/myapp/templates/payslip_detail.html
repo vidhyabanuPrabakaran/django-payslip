@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payslip{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/payslip.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="payslip" id="payslip">
+  <h2>Payslip — {{ p.employee.name }} ({{ p.month }}/{{ p.year }})</h2>
+  <p><strong>Designation:</strong> {{ p.employee.designation }}</p>
+
+  <hr>
+  <p><strong>Basic Salary:</strong> ₹{{ p.basic_salary_at_run }}</p>
+  <p><strong>Working Days:</strong> {{ p.working_days }} | <strong>Leave Days:</strong> {{ p.leave_days }}</p>
+
+  <h3>Additions</h3>
+  <p>Add-ons: ₹{{ p.addons }}</p>
+
+  <h3>Deductions</h3>
+  <p>Leave Deduction: ₹{{ p.leave_deduction }}</p>
+  <p>Other Deductions: ₹{{ p.other_deductions }}</p>
+
+  <h3>Totals</h3>
+  <p>Per-day Salary: ₹{{ p.per_day_salary }}</p>
+  <p>Gross Pay: ₹{{ p.gross_pay }}</p>
+  <p><strong>Net Pay: ₹{{ p.net_pay }}</strong></p>
+</div>
+
+<div class="actions">
+  <a href="{% url 'payslip' %}">Back to list</a>
+  <button id="btnPrint">Print</button>
+  <button id="btnPdf">Download PDF</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="{% static 'js/payslip.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,16 @@
+.overview {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.overview table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.overview th, .overview td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}

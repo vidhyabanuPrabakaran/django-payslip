@@ -1,0 +1,27 @@
+.payslip {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.payslip h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.payslip table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.payslip table, .payslip th, .payslip td {
+    border: 1px solid #ccc;
+}
+
+.payslip th, .payslip td {
+    padding: 10px;
+    text-align: left;
+}
